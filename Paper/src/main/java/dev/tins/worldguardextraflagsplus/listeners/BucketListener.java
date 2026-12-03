@@ -36,8 +36,13 @@ public class BucketListener implements Listener
 			return;
 		}
 
-		Block block = event.getBlock();
-		BucketMaterials materials = BucketAllowSupport.resolveBucketMaterials(block);
+		Block block = BucketAllowSupport.resolveBucketFillQueryBlock(event);
+		if (block == null)
+		{
+			return;
+		}
+
+		BucketMaterials materials = BucketAllowSupport.resolveBucketFillMaterials(event);
 		ApplicableRegionSet regions = this.regionContainer.createQuery().getApplicableRegions(BukkitAdapter.adapt(block.getLocation()));
 
 		applyDecision(event, BucketAllowSupport.evaluateBreakAllow(localPlayer, regions, materials));

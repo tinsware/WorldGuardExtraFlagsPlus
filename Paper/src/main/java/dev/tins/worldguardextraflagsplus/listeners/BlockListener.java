@@ -201,9 +201,17 @@ public class BlockListener implements Listener
 		
 		for (Block block : event.getBlocks())
 		{
+			Material type = block.getType();
+			if (type == Material.AIR)
+			{
+				type = event.getEffectiveMaterial();
+			}
+
 			Location location = BukkitAdapter.adapt(block.getLocation());
 			ApplicableRegionSet regions = this.regionContainer.createQuery().getApplicableRegions(location);
-			BucketMaterials materials = BucketAllowSupport.resolveBucketMaterials(block);
+			BucketMaterials materials = block.getType() == Material.AIR
+					? new BucketMaterials(type, type == Material.WATER || type == Material.LAVA ? type : null)
+					: BucketAllowSupport.resolveBucketMaterials(block);
 			AllowDecision decision = BucketAllowSupport.evaluateBreakAllow(localPlayer, regions, materials);
 
 			if (decision == AllowDecision.DENY)
