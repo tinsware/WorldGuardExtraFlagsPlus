@@ -23,7 +23,7 @@ For comprehensive usage examples and detailed flag documentation, see the **[Com
 - 🧱 **Block & World Interaction** — block place/break control (incl. buckets & waterlogged blocks), `enderchest-access`, `permit-workbenches`, `inventory-craft`, `villager-trade`, `disable-collision`, `chunk-unload`, `nether-portals`, `worldedit`, `lightning-damage`, `frostwalker`, `play-sounds`
 - 🧟 **Mob & Spawn Control** — `deny-mobspawn` by category or entity type
 - 🛡️ **Player Protection & Effects** — `godmode`, `keep-inventory` (incl. DeluxeCombat), `keep-exp`, `item-durability`, `fly` / `glide` / speed flags, `blocked-effects` / `give-effects`
-- ✨ **Extras** — Folia support, Paper 1.21 – 26.2+, customizable messages + cooldown, update checker, `hide-players` & `chambered-enderpearl` (experimental)
+- ✨ **Extras** — Folia support, Paper 1.21 – 26.4+, customizable messages + cooldown, update checker, `hide-players` & `chambered-enderpearl` (experimental)
 
 ## Flag List (45+)
 
@@ -48,7 +48,7 @@ All managed with standard WorldGuard flag commands.
 
 | Minecraft       | WorldGuard | ExtraFlagsPlus | Support   |
 | --------------- | ---------- | -------------- | --------- |
-| 1.21 – 26.2+ | 7.0.15+    | 4.4.7+         | ✅ Active |
+| 1.21 – 26.4+ | 7.0.15+    | 4.4.7+         | ✅ Active |
 | 1.7 – 1.19     | Older      | ❌ No support  |           |
 
 The jar declares `api-version: 1.21` in `plugin.yml` so Paper **1.21.x** servers (and forks such as Canvas) load it.

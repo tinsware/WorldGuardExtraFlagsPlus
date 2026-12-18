@@ -10,8 +10,8 @@
 
    <properties>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <!-- Paper 26.1.x–26.2.x (MC 1.21+): compile against oldest supported 26.1 API for binary compatibility; runtime targets api-version 1.21 in plugin.yml. -->
-      <paper.api.version>26.1.2.build.67-stable</paper.api.version>
+      <!-- Paper 26.1.x–26.4.x (MC 1.21+): compile against Paper API 26.4.x; runtime targets api-version 1.21 in plugin.yml (Java 21 bytecode). -->
+      <paper.api.version>26.4.1.build.73-alpha</paper.api.version>
       <worldedit.version>7.3.19</worldedit.version>
       <worldguard.version>7.0.18</worldguard.version>
       <fastasyncworldedit.version>2.15.3</fastasyncworldedit.version>
