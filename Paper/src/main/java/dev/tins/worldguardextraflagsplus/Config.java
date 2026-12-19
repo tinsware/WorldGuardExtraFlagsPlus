@@ -219,6 +219,8 @@ public class Config
 			case "deny-block-place": return flags.isDenyBlockPlace();
 			case "allow-block-break": return flags.isAllowBlockBreak();
 			case "deny-block-break": return flags.isDenyBlockBreak();
+			case "allow-block-interact": return flags.isAllowBlockInteract();
+			case "deny-block-interact": return flags.isDenyBlockInteract();
 			case "deny-item-drops": return flags.isDenyItemDrops();
 			case "deny-item-pickup": return flags.isDenyItemPickup();
 			case "disable-completely": return flags.isDisableCompletely();

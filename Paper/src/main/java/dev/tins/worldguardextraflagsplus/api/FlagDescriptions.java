@@ -190,6 +190,16 @@ public final class FlagDescriptions
 				"material names (comma-separated)",
 				"/rg flag <region> deny-block-break DIAMOND_BLOCK,EMERALD_BLOCK"));
 
+		ALL.put("allow-block-interact", new FlagMeta(
+				"Allows right-clicking the listed block groups in the region, even where WorldGuard would deny it. Other blocks are unaffected.",
+				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+				"/rg flag <region> allow-block-interact DOORS,TRAPDOORS"));
+
+		ALL.put("deny-block-interact", new FlagMeta(
+				"Prevents right-clicking the listed block groups in the region. Other blocks are unaffected.",
+				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+				"/rg flag <region> deny-block-interact SHELVES,BOOKSHELVES"));
+
 		ALL.put("deny-item-drops", new FlagMeta(
 				"Prevents players from dropping the specified items while in the region.",
 				"material names (comma-separated)",

@@ -80,6 +80,9 @@ public final class PluginMessages {
 	@Comment("Ender chest access flag message")
 	private String enderchestAccessDenied = "&c&lHey! &r&7Sorry, but you can't open ender chests here!";
 
+	@Comment("Deny block interact flag message")
+	private String blockInteractDenied = "&c&lHey! &r&7Sorry, but you can't use that here!";
+
 	@Comment("WorldEdit / FAWE denied by region worldedit flag")
 	private String worldeditDenied = "&c&lHey! &r&7Sorry, but you cannot use WorldEdit here (worldedit flag).";
 	

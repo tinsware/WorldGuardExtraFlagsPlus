@@ -276,6 +276,14 @@ public final class PluginConfig {
 		private boolean denyBlockPlace = true;
 		private boolean allowBlockBreak = true;
 		private boolean denyBlockBreak = true;
+		@Comment({
+			"allow-block-interact / deny-block-interact flags",
+			"Control right-clicking block groups: DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+			"Usage: /rg flag <region> deny-block-interact SHELVES,BOOKSHELVES",
+			"Default: true"
+		})
+		private boolean allowBlockInteract = true;
+		private boolean denyBlockInteract = true;
 		private boolean denyItemDrops = true;
 		private boolean denyItemPickup = true;
 		private boolean disableCompletely = true;

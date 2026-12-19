@@ -130,6 +130,8 @@ public class WorldGuardExtraFlagsPlusPlugin extends JavaPlugin
 			if (Config.isFlagEnabled("deny-block-place")) flagRegistry.register(Flags.DENY_BLOCK_PLACE);
 			if (Config.isFlagEnabled("allow-block-break")) flagRegistry.register(Flags.ALLOW_BLOCK_BREAK);
 			if (Config.isFlagEnabled("deny-block-break")) flagRegistry.register(Flags.DENY_BLOCK_BREAK);
+			if (Config.isFlagEnabled("allow-block-interact")) flagRegistry.register(Flags.ALLOW_BLOCK_INTERACT);
+			if (Config.isFlagEnabled("deny-block-interact")) flagRegistry.register(Flags.DENY_BLOCK_INTERACT);
 			if (Config.isFlagEnabled("deny-item-drops")) flagRegistry.register(Flags.DENY_ITEM_DROPS);
 			if (Config.isFlagEnabled("deny-item-pickup")) flagRegistry.register(Flags.DENY_ITEM_PICKUP);
 			if (Config.isFlagEnabled("glide")) flagRegistry.register(Flags.GLIDE);
@@ -306,6 +308,11 @@ public class WorldGuardExtraFlagsPlusPlugin extends JavaPlugin
 		    Config.isFlagEnabled("allow-block-break") || Config.isFlagEnabled("deny-block-break"))
 		{
 			this.getServer().getPluginManager().registerEvents(new BucketListener(this.worldGuardPlugin, this.regionContainer, this.sessionManager), this);
+		}
+
+		if (Config.isFlagEnabled("allow-block-interact") || Config.isFlagEnabled("deny-block-interact"))
+		{
+			this.getServer().getPluginManager().registerEvents(new BlockInteractListener(this.worldGuardPlugin, this.regionContainer, this.sessionManager), this);
 		}
 
 		if (Config.isFlagEnabled("chunk-unload") || Config.isFlagEnabled("nether-portals"))
