@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Waterlogged;
+import org.bukkit.event.player.PlayerBucketFillEvent;
 
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.protection.ApplicableRegionSet;
@@ -47,6 +48,75 @@ final class BucketAllowSupport
 
 	private BucketAllowSupport()
 	{
+	}
+
+	static Block resolveBucketFillQueryBlock(PlayerBucketFillEvent event)
+	{
+		if (event == null)
+		{
+			return null;
+		}
+
+		Block clicked = event.getBlockClicked();
+		if (clicked != null)
+		{
+			Material type = clicked.getType();
+			if (type == Material.WATER || type == Material.LAVA)
+			{
+				return clicked;
+			}
+		}
+
+		Block involved = event.getBlock();
+		if (involved != null && (involved.getType() == Material.WATER || involved.getType() == Material.LAVA))
+		{
+			return involved;
+		}
+
+		if (clicked != null)
+		{
+			return clicked;
+		}
+
+		return involved;
+	}
+
+	static BucketMaterials resolveBucketFillMaterials(PlayerBucketFillEvent event)
+	{
+		if (event == null)
+		{
+			return new BucketMaterials(null, null);
+		}
+
+		Block clicked = event.getBlockClicked();
+		if (clicked != null)
+		{
+			Material type = clicked.getType();
+			if (type == Material.WATER || type == Material.LAVA)
+			{
+				return new BucketMaterials(type, type);
+			}
+
+			BucketMaterials fromClicked = resolveBucketMaterials(clicked);
+			if (fromClicked.getLiquid() != null)
+			{
+				return fromClicked;
+			}
+		}
+
+		Material liquid = liquidFromFilledBucket(event.getBucket());
+		if (liquid != null)
+		{
+			Block queryBlock = resolveBucketFillQueryBlock(event);
+			if (queryBlock != null)
+			{
+				return new BucketMaterials(queryBlock.getType(), liquid);
+			}
+
+			return new BucketMaterials(liquid, liquid);
+		}
+
+		return resolveBucketMaterials(event.getBlock());
 	}
 
 	static BucketMaterials resolveBucketMaterials(Block block)
@@ -186,6 +256,21 @@ final class BucketAllowSupport
 		if (host == Material.WATER || host == Material.LAVA)
 		{
 			return host;
+		}
+
+		return null;
+	}
+
+	private static Material liquidFromFilledBucket(Material bucketItem)
+	{
+		if (bucketItem == Material.WATER_BUCKET)
+		{
+			return Material.WATER;
+		}
+
+		if (bucketItem == Material.LAVA_BUCKET)
+		{
+			return Material.LAVA;
 		}
 
 		return null;

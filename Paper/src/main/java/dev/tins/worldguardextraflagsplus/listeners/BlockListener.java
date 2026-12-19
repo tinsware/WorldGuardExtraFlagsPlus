@@ -19,6 +19,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.EntityBlockFormEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerBucketFillEvent;
 
 import com.sk89q.worldguard.protection.flags.StateFlag.State;
 
@@ -142,6 +144,34 @@ public class BlockListener implements Listener
 		{
 			return;
 		}
+
+		Event originalEvent = event.getOriginalEvent();
+		if (originalEvent instanceof PlayerBucketEmptyEvent emptyEvent)
+		{
+			Block queryBlock = emptyEvent.getBlock();
+			if (queryBlock != null)
+			{
+				Material liquidMaterial = emptyEvent.getBucket() == Material.LAVA_BUCKET ? Material.LAVA : Material.WATER;
+				Location location = BukkitAdapter.adapt(queryBlock.getLocation());
+				ApplicableRegionSet regions = this.regionContainer.createQuery().getApplicableRegions(location);
+				AllowDecision decision = BucketAllowSupport.evaluatePlaceAllow(localPlayer, regions, liquidMaterial);
+
+				if (decision == AllowDecision.DENY)
+				{
+					event.setResult(Event.Result.DENY);
+					return;
+				}
+
+				if (decision == AllowDecision.ALLOW)
+				{
+					event.setResult(Event.Result.ALLOW);
+					return;
+				}
+
+				event.setResult(originalResult);
+				return;
+			}
+		}
 		
 		for (Block block : event.getBlocks())
 		{
@@ -198,12 +228,48 @@ public class BlockListener implements Listener
 		{
 			return;
 		}
+
+		Event originalEvent = event.getOriginalEvent();
+		if (originalEvent instanceof PlayerBucketFillEvent fillEvent)
+		{
+			Block queryBlock = BucketAllowSupport.resolveBucketFillQueryBlock(fillEvent);
+			if (queryBlock != null)
+			{
+				BucketMaterials materials = BucketAllowSupport.resolveBucketFillMaterials(fillEvent);
+				Location location = BukkitAdapter.adapt(queryBlock.getLocation());
+				ApplicableRegionSet regions = this.regionContainer.createQuery().getApplicableRegions(location);
+				AllowDecision decision = BucketAllowSupport.evaluateBreakAllow(localPlayer, regions, materials);
+
+				if (decision == AllowDecision.DENY)
+				{
+					event.setResult(Event.Result.DENY);
+					return;
+				}
+
+				if (decision == AllowDecision.ALLOW)
+				{
+					event.setResult(Event.Result.ALLOW);
+					return;
+				}
+
+				event.setResult(originalResult);
+				return;
+			}
+		}
 		
 		for (Block block : event.getBlocks())
 		{
+			Material type = block.getType();
+			if (type == Material.AIR)
+			{
+				type = event.getEffectiveMaterial();
+			}
+
 			Location location = BukkitAdapter.adapt(block.getLocation());
 			ApplicableRegionSet regions = this.regionContainer.createQuery().getApplicableRegions(location);
-			BucketMaterials materials = BucketAllowSupport.resolveBucketMaterials(block);
+			BucketMaterials materials = block.getType() == Material.AIR
+					? new BucketMaterials(type, type == Material.WATER || type == Material.LAVA ? type : null)
+					: BucketAllowSupport.resolveBucketMaterials(block);
 			AllowDecision decision = BucketAllowSupport.evaluateBreakAllow(localPlayer, regions, materials);
 
 			if (decision == AllowDecision.DENY)
