@@ -9,7 +9,9 @@ public enum InteractGroup {
     FENCE_GATES,
     SHELVES,
     BOOKSHELVES,
-    FLOWER_POTS;
+    FLOWER_POTS,
+    /** Entities, not blocks: never matches a material, BlockInteractListener checks it by entity type. */
+    CUSHIONS;
 
 
     public boolean matches(Material material) {

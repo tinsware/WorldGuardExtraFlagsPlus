@@ -278,7 +278,7 @@ public final class PluginConfig {
 		private boolean denyBlockBreak = true;
 		@Comment({
 			"allow-block-interact / deny-block-interact flags",
-			"Control right-clicking block groups: DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+			"Control right-clicking block groups: DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS, CUSHIONS",
 			"Usage: /rg flag <region> deny-block-interact SHELVES,BOOKSHELVES",
 			"Default: true"
 		})

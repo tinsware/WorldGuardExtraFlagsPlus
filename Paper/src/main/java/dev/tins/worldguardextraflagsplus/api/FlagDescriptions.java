@@ -192,12 +192,12 @@ public final class FlagDescriptions
 
 		ALL.put("allow-block-interact", new FlagMeta(
 				"Allows right-clicking the listed block groups in the region, even where WorldGuard would deny it. Other blocks are unaffected.",
-				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS, CUSHIONS",
 				"/rg flag <region> allow-block-interact DOORS,TRAPDOORS"));
 
 		ALL.put("deny-block-interact", new FlagMeta(
 				"Prevents right-clicking the listed block groups in the region. Other blocks are unaffected.",
-				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS",
+				"DOORS, TRAPDOORS, FENCE_GATES, SHELVES, BOOKSHELVES, FLOWER_POTS, CUSHIONS",
 				"/rg flag <region> deny-block-interact SHELVES,BOOKSHELVES"));
 
 		ALL.put("deny-item-drops", new FlagMeta(
