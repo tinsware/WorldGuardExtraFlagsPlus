@@ -1,18 +1,11 @@
 package dev.tins.worldguardextraflagsplus.flags;
 
+import com.sk89q.worldguard.protection.flags.*;
 import dev.tins.worldguardextraflagsplus.flags.helpers.*;
+import dev.tins.worldguardextraflagsplus.flags.helpers.IntegerFlag;
 import org.bukkit.Material;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-
-import com.sk89q.worldguard.protection.flags.BooleanFlag;
-import com.sk89q.worldguard.protection.flags.CommandStringFlag;
-import com.sk89q.worldguard.protection.flags.DoubleFlag;
-import com.sk89q.worldguard.protection.flags.LocationFlag;
-import com.sk89q.worldguard.protection.flags.SetFlag;
-import com.sk89q.worldguard.protection.flags.StateFlag;
-import com.sk89q.worldguard.protection.flags.StringFlag;
-import com.sk89q.worldguard.protection.flags.Flag;
 
 import dev.tins.worldguardextraflagsplus.flags.data.SoundData;
 import dev.tins.worldguardextraflagsplus.wg.WorldGuardUtils;
@@ -59,6 +52,9 @@ public final class Flags
 	public final static SetFlag<Material> DENY_BLOCK_PLACE = new SetFlag<Material>("deny-block-place", new BlockMaterialFlag(null));
 	public final static SetFlag<Material> ALLOW_BLOCK_BREAK = new SetFlag<Material>("allow-block-break", new BlockMaterialFlag(null));
 	public final static SetFlag<Material> DENY_BLOCK_BREAK = new SetFlag<Material>("deny-block-break", new BlockMaterialFlag(null));
+
+	public final static SetFlag<InteractGroup> ALLOW_BLOCK_INTERACT = new CustomSetFlag<>("allow-block-interact", new InteractGroupFlag(null));
+	public final static SetFlag<InteractGroup> DENY_BLOCK_INTERACT = new CustomSetFlag<>("deny-block-interact", new InteractGroupFlag(null));
 
 	public final static SetFlag<Material> DENY_ITEM_DROPS = new SetFlag<Material>("deny-item-drops", new MaterialFlag(null));
 	public final static SetFlag<Material> DENY_ITEM_PICKUP = new SetFlag<Material>("deny-item-pickup", new MaterialFlag(null));
